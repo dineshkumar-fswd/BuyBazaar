@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   BUYBAZAAR THEME SETTINGS — CHANGE COLORS, BUTTONS & FONTS IN ONE PLACE!
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-display: 'YouTube Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* Brand & Button Colors — Amazon Color Combination */
+  --color-primary: #007185;             /* Amazon Teal (links, category labels, active borders) */
+  --color-primary-hover: #005b6b;
+  --color-primary-soft: #e6f4f6;        /* Soft Amazon Teal tint */
+
+  --color-secondary: #131921;           /* Amazon Deep Squid Ink (Header, Footer, dark cards) */
+  --color-secondary-hover: #232f3e;     /* Amazon Navy Slate (Category sub-bar) */
+
+  --color-amazon-yellow: #ffd814;       /* Amazon Gold Yellow (Add to Cart & Hero CTA) */
+  --color-amazon-yellow-hover: #f7ca00;
+  --color-amazon-orange: #ff9900;       /* Amazon Smile Orange (Buy Now, Cart Pill, Logo) */
+  --color-amazon-orange-hover: #e47911;
+
+  --color-offer: #cc0c39;               /* Amazon Crimson Deal Red */
+  --color-offer-hover: #a3092d;
+
+  /* Page & Card Surfaces */
+  --color-page: #eaeded;
+  --color-surface: #ffffff;
+  --color-text: #0f1111;
+}
+
+.dark {
+  --color-page: #0b0f14;
+  --color-surface: #131921;
+  --color-text: #f8fafc;
+  --color-primary-soft: rgba(0, 113, 133, 0.2);
+}
+
+/* Expose CSS variables to Tailwind utility classes (bg-primary, text-primary, etc.) */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-amazon-yellow: var(--color-amazon-yellow);
+  --color-amazon-yellow-hover: var(--color-amazon-yellow-hover);
+  --color-amazon-orange: var(--color-amazon-orange);
+  --color-amazon-orange-hover: var(--color-amazon-orange-hover);
+  --color-offer: var(--color-offer);
+  --color-offer-hover: var(--color-offer-hover);
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+}
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: var(--color-page);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Simple Reusable Button Classes (Controlled by the variables above) */
+@layer components {
+  .btn-primary {
+    background-color: var(--color-amazon-orange);
+    color: #0f1111;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-amazon-orange-hover);
+  }
+
+  .btn-secondary {
+    background-color: var(--color-amazon-yellow);
+    color: #0f1111;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-amazon-yellow-hover);
+  }
+
+  .btn-offer {
+    background-color: var(--color-offer);
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-offer:hover:not(:disabled) {
+    background-color: var(--color-offer-hover);
+  }
+}
+
+/* Hide scrollbars on touch-swipeable mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Live Delivery Van & Icon Animations */
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vanBounce {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes speedLine {
+  0% {
+    transform: translateX(6px);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+}
+
+@keyframes toastShrink {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 0.8s linear infinite;
+}
+
+.animate-van {
+  animation: vanBounce 0.6s ease-in-out infinite;
+}
+
+.animate-speed-line {
+  animation: speedLine 0.9s linear infinite;
+}
+
+.animate-toast-bar {
+  transform-origin: left;
+  animation: toastShrink 3.2s linear forwards;
+}
