@@ -1,63 +1,90 @@
-# BuyBazaar — React + Express + MySQL Gadgets E-Commerce App
+# 🛍️ BuyBazaar – Gadgets E-Commerce Website
 
-A beginner-friendly, full-stack gadgets e-commerce application built with **React (Vite + Tailwind CSS)** on the frontend and **Node.js + Express + MySQL** on the backend.
+🚀 BuyBazaar is a full-stack e-commerce web application designed for browsing and purchasing tech gadgets with a smooth and responsive shopping experience.
 
----
+## ✨ Features
 
-## Tech Stack (Simple & Fresher-Friendly)
+- 📱 Browse different categories of gadgets.
+- 🔍 Search and filter products.
+- 🛒 Add products to cart.
+- ❤️ Add products to wishlist.
+- 🔐 User registration and login.
+- 👤 Manage user profiles.
+- 📦 Checkout and order history.
+- 🛠️ Admin dashboard for product and order management.
+- ✏️ Product CRUD operations.
+- 📱 Responsive user interface.
 
-- **Frontend:** React (`useState`, `useEffect`, `useContext`), React Router DOM, Tailwind CSS, Fetch API (`async/await`, `try/catch`)
-- **Backend:** Node.js, Express, `mysql2`
-- **Database:** MySQL 8.0 (`users`, `products`, `orders`, `order_items`)
-- **Catalog Data:** DummyJSON + `public/latest-gadgets.json` + MySQL Admin Products
+## 💻 Tech Stack
 
----
+**Frontend:**
+- ⚛️ React.js
+- 🟨 JavaScript (ES6+)
+- 🎨 Tailwind CSS
+- ⚡ Vite
+- 🧭 React Router DOM
 
-## Features Implemented
+**Backend:**
+- 🟢 Node.js
+- 🚂 Express.js
+- 🔗 REST APIs
 
-1. **Gadget Storefront:** Mobiles, TWS Earbuds, Tablets, Wired Headphones, Power Banks, Power Cables, and Adapters.
-2. **Add to Cart & Wishlist:** Managed with React Context API + `localStorage`.
-3. **User Authentication (MySQL):** Register, Login, and Profile update stored in MySQL `users` table with client-side & server-side form validation.
-4. **Checkout & Order History (MySQL):** Orders save to MySQL `orders` and `order_items` tables and appear in **My Orders** and **Admin Dashboard**.
-5. **Admin Order Management:** Admin login (`admin@buybazaar.com` / `Admin123!`) can inspect all customer orders and update status (`Processing`, `Packed`, `Shipped`, `Delivered`, `Cancelled`).
-6. **Admin Product CRUD (MySQL):** `GET`, `POST`, `PUT`, and `DELETE` products directly in MySQL `products` table.
+**Database & Storage:**
+- 🐬 MySQL
+- 💾 LocalStorage
 
----
+**Other Concepts:**
+- 🔄 React Context API
+- 🌐 Fetch API
+- 📊 CRUD Operations
+- 🔒 Form Validation
 
-## Step-by-Step Setup (MySQL + Backend + Frontend)
+## ⚙️ Installation & Setup
 
-### 1. Setup MySQL Database
-1. Start your **MySQL 8.0** service.
-2. Open MySQL Workbench or MySQL CLI and run [`server/schema.sql`](server/schema.sql):
-   ```sql
-   SOURCE server/schema.sql;
-   ```
-   This creates `buybazaar_db`, the 4 tables (`users`, `products`, `orders`, `order_items`), and seeds:
-   - **Admin:** `admin@buybazaar.com` / `Admin123!`
-   - **Customer:** `demo@buybazaar.com` / `BuyBazaar123!`
+**1. Clone the repository**
 
-### 2. Configure & Start the Backend (`server/`)
-1. Edit [`server/.env`](server/.env) and set your MySQL `DB_USER` and `DB_PASSWORD`:
-   ```env
-   PORT=5000
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_USER=root
-   DB_PASSWORD=your_mysql_password
-   DB_NAME=buybazaar_db
-   ```
-2. Install server packages and start the API:
-   ```bash
-   cd server
-   npm install
-   npm start
-   ```
-   Server runs at `http://localhost:5000`.
+```bash
+git clone https://github.com/dineshkumar-fswd/BuyBazaar.git
+cd BuyBazaar
+```
 
-### 3. Start the React Frontend
-In the project root (`buybazaar/`):
+**2. Install frontend dependencies**
+
 ```bash
 npm install
+```
+
+**3. Setup MySQL Database**
+
+Run `server/schema.sql` in MySQL Workbench to create the database and tables.
+
+**4. Configure Backend**
+
+Create a `.env` file inside the `server` folder and add your MySQL configuration.
+
+**5. Start Backend**
+
+```bash
+cd server
+npm install
+npm start
+```
+
+**6. Start Frontend**
+
+Open another terminal in the project root.
+
+```bash
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+
+🌐 Open `http://localhost:5173` in your browser.
+
+## 🎯 Project Outcome
+
+Built a full-stack e-commerce application with product management, user authentication, shopping cart, wishlist, and order management.
+
+## 👨‍💻 Developer
+
+**Dinesh Kumar M**
+
